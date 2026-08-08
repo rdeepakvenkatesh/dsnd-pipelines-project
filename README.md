@@ -1,55 +1,149 @@
-# README Template
+# Fashion Forward Forecasting: Product Recommendation Prediction
 
-Below is a template provided for use when building your README file for students.
+## Project Overview
 
-# Project Title
+This project was completed as part of the Udacity Data Scientist Nanodegree.
 
-Project description goes here.
+The objective is to build a machine learning pipeline that predicts whether a customer would recommend a clothing product based on customer reviews, demographic information, and product metadata.
 
-## Getting Started
+The project demonstrates:
 
-Instructions for how to get a copy of the project running on your local machine.
+- Data exploration and preprocessing
+- Natural Language Processing (NLP)
+- Feature engineering using TF-IDF
+- Scikit-learn pipelines
+- Hyperparameter tuning using GridSearchCV
+- Model evaluation using classification metrics
 
-### Dependencies
+## Repository Structure
 
-```
-Examples here
-```
-
-### Installation
-
-Step by step explanation of how to get a dev environment running.
-
-List out the steps
-
-```
-Give an example here
-```
-
-## Testing
-
-Explain the steps needed to run any automated tests
-
-### Break Down Tests
-
-Explain what each test does and why
-
-```
-Examples here
+```text
+dsnd-pipelines-project/
+│
+├── README.md
+├── starter/
+│   ├── starter.ipynb
+│   ├── README.md
+│   └── data/
+│       └── reviews.csv
 ```
 
-## Project Instructions
+## Dataset
 
-This section should contain all the student deliverables for this project.
+The dataset contains:
 
-## Built With
+- Clothing ID
+- Age
+- Title
+- Review Text
+- Positive Feedback Count
+- Division Name
+- Department Name
+- Class Name
+- Recommended IND (Target Variable)
 
-* [Item1](www.item1.com) - Description of item
-* [Item2](www.item2.com) - Description of item
-* [Item3](www.item3.com) - Description of item
+Target Variable:
 
-Include all items used to build project.
+- 1 = Recommended
+- 0 = Not Recommended
 
-## License
+## Machine Learning Pipeline
 
-[License](LICENSE.txt)
+### Numerical Features
+
+- Clothing ID
+- Age
+- Positive Feedback Count
+
+Processing:
+
+- Median Imputation
+- Standard Scaling
+
+### Categorical Features
+
+- Division Name
+- Department Name
+- Class Name
+
+Processing:
+
+- Most Frequent Imputation
+- One-Hot Encoding
+
+### Text Features
+
+- Review Text
+
+Processing:
+
+- TF-IDF Vectorization
+- Lowercase Normalization
+- English Stopword Removal
+
+### Model
+
+- Logistic Regression
+
+## Model Evaluation
+
+Performance on the test dataset:
+
+| Metric | Score |
+|----------|----------|
+| Accuracy | 0.88 |
+| Precision | 0.90 |
+| Recall | 0.96 |
+| F1 Score | 0.93 |
+
+The model performs well at identifying recommended products while maintaining strong overall classification performance.
+
+## Hyperparameter Tuning
+
+GridSearchCV was used for model optimization.
+
+Best parameter:
+
+```python
+{'classifier__C': 1}
+```
+
+Best cross-validation F1 score:
+
+```text
+0.9288
+```
+
+## Libraries Used
+
+- pandas
+- numpy
+- scikit-learn
+- spacy
+- matplotlib
+
+## Running the Project
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Launch Jupyter Notebook and open:
+
+```text
+starter/starter.ipynb
+```
+
+Run all cells sequentially.
+
+## Results
+
+The final solution:
+
+- Handles numerical, categorical, and text data
+- Uses NLP feature extraction with TF-IDF
+- Trains a recommendation prediction model
+- Evaluates model performance using multiple metrics
+- Uses GridSearchCV for hyperparameter optimization
